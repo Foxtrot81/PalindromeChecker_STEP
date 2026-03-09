@@ -1,7 +1,7 @@
 import java.util.Scanner;
 import java.util.Stack;
 
-public class PalindromeCheckerApp {
+public class UseCase13PalindromeCheckerApp {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -9,10 +9,16 @@ public class PalindromeCheckerApp {
         System.out.print("Input : ");
         String input = scanner.nextLine();
 
+        long startTime = System.nanoTime();
+
         PalindromeStrategy strategy = new StackStrategy();
         boolean isPalindrome = strategy.check(input);
 
+        long endTime = System.nanoTime();
+        long duration = endTime - startTime;
+
         System.out.println("Is Palindrome? : " + isPalindrome);
+        System.out.println("Execution Time : " + duration + " ns");
 
         scanner.close();
     }
