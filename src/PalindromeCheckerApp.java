@@ -1,47 +1,59 @@
-import java.util.Scanner;
-public class PalindromeCheckerApp{
-        public static void main(String[] args){
-            System.out.println("Welcome to palindrome checker.");
-            System.out.println("Version: 1.0");
-            System.out.println("System initialized successfully");
+/**
+ * =========================================================================
+ * MAIN CLASS - UseCase4PalindromeCheckerApp
+ * =========================================================================
+ * * Use Case 4: Character Array Based Validation
+ * * Description:
+ * This class validates a palindrome by converting
+ * the string into a character array and comparing
+ * characters using the two-pointer technique.
+ * * At this stage, the application:
+ * - Converts string to char array
+ * - Uses start and end pointers
+ * - Compares characters efficiently
+ * - Displays the result
+ * * This reduces extra memory usage.
+ * * @author Developer
+ * @version 4.0
+ */
+public class PalindromeCheckerApp {
 
+    /**
+     * Application entry point for UC4.
+     * * @param args Command-line arguments
+     */
+    public static void main(String[] args) {
 
+        // Declare and initialize the input string
+        String input = "radar";
 
-            String word="madam";
-            String reversedWord="";
+        // Convert the string into a character array
+        char[] chars = input.toCharArray();
 
-            for(int i=word.length()-1;i>=0;i--){
-                reversedWord += word.charAt(i);
+        // Initialize pointer at the beginning
+        int start = 0;
 
+        // Initialize pointer at the end
+        int end = chars.length - 1;
+
+        // Assume palindrome initially
+        boolean isPalindrome = true;
+
+        // Continue comparison until pointers cross
+        while (start < end) {
+            // Compare characters at current pointer positions
+            if (chars[start] != chars[end]) {
+                isPalindrome = false;
+                break; // Exit loop early if a mismatch is found
             }
-            if(word.equals(reversedWord)){
-                System.out.println("Palindrome");
 
-            }
-            else{
-                System.out.println("Not a palindrome");
-            }
-
-            Scanner sc=new Scanner(System.in);
-
-            //input for palindrome
-            System.out.println("Enter string: ");
-            String input=sc.nextLine();
-            String reversedInput=" ";
-
-            for(int i=input.length()-1;i>=0;i--){
-                reversedInput += input.charAt(i);
-            }
-            if(input.equals(reversedInput)){
-                System.out.println("Palindrome: True");
-                System.out.println("Palindrome: False");
-
-            }
-            else{
-                System.out.println("Palindrome: False");
-            }
-
-
+            // Move pointers towards the center
+            start++;
+            end--;
         }
 
+        // Display the result
+        System.out.println("Input : " + input);
+        System.out.println("Is Palindrome? : " + isPalindrome);
+    }
 }
